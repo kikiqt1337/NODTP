@@ -1,0 +1,300 @@
+/* Основные стили */
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* Шапка пользователя */
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    padding: 0 40px;
+    background-color: #fff;
+    box-shadow: 0 2px 15px rgba(64, 56, 102, 0.1);
+}
+
+.user-greeting {
+    font-size: 28px;
+    margin: 0;
+    color: #403866;
+    font-weight: 500;
+}
+
+/* Основной контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Заголовок раздела */
+.section-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 40px 0 30px;
+    color: #403866;
+    text-align: center;
+}
+/* Сетка жалоб */
+.complaints-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+/* Карточка жалобы */
+.complaint-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(64, 56, 102, 0.1);
+    padding: 25px;
+    transition: all 0.3s ease;
+    border-top: 4px solid #6a5acd;
+}
+
+.complaint-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(64, 56, 102, 0.15);
+}
+.complaint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.complaint-title {
+    font-size: 20px;
+    margin: 0;
+    color: #403866;
+    font-weight: 500;
+}
+
+.complaint-field {
+    margin-bottom: 12px;
+}
+
+.field-label {
+    font-weight: 500;
+    color: #6a5acd;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.field-value {
+    color: #555;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-new {
+    background-color: #e6e6fa;
+    color: #6a5acd;
+}
+
+.status-in-progress {
+    background-color: #fff0f5;
+    color: #d87093;
+}
+
+.status-resolved {
+    background-color: #f0fff0;
+    color: #2e8b57;
+}
+.header-actions{
+    display: flex;
+    gap: 10px;
+}
+.logout-button {
+    background-color: #6a5acd;
+    margin-top: 0;
+    color: #fff;
+    font-size: 14px;
+    height: 40px;
+    padding: 0 25px;
+    font-weight: 500;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logout-button:hover {
+    background-color: #5a4ab5;
+    box-shadow: 0 3px 10px rgba(106, 90, 205, 0.4);
+}
+
+/* Состояние без жалоб */
+.no-complaints {
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    margin: 0 auto;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(64, 56, 102, 0.1);
+}
+
+.no-complaints p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.button {
+    background-color: #6a5acd;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.button:hover {
+    background-color: #5a4ab5;
+    box-shadow: 0 3px 15px rgba(106, 90, 205, 0.4);
+}
+
+/* Фото в жалобе */
+.photo-link {
+    color: #6a5acd;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.photo-link:hover {
+    color: #5a4ab5;
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .complaints-list {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .user-header {
+        padding: 0 20px;
+        height: 70px;
+    }
+    
+    .user-greeting {
+        font-size: 22px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .complaints-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .user-header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+    
+    .user-greeting {
+        margin-bottom: 15px;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.close-modal {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: black;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.password-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}

@@ -1,0 +1,85 @@
+<?php 
+    session_start();
+    require_once("header.php");
+    include 'db.php';
+    $user_id = null; 
+    if (isset($_SESSION['user']) && isset($_SESSION['user']['user_id'])) {
+        $user_id = $_SESSION['user']['user_id'];
+    }else{
+        header("Location: index.php");
+        exit();
+    }
+    $complaints = []; 
+    try {
+        $sql = "SELECT * FROM complaints WHERE user_id = :user_id ORDER BY created_at DESC";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $complaints = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    } catch (PDOException $e) {
+        echo "Ошибка базы данных при получении жалоб: " . $e->getMessage();
+        exit();
+    }
+    ?>
+<head>
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="./assets/style/lk.css">
+</head>
+<body>
+    <div class="user_flex" 
+        style="
+        display:flex;
+        justify-content: space-between;
+        align-items: center;
+         height: 80px;
+    ">
+    <p style="font-size: 35px;"> <?php echo htmlspecialchars($_SESSION['user']['full_name']); ?></p>
+    <button onclick="window.location.href='logout.php'"
+     style="background-color: #403866;
+            color: #fff;
+            font-size: 14px;
+            height: 40px;
+            padding: 10px;
+            font-weight: 400;
+            width: 130px;
+            border-radius: 5px;
+        ">Выйти</button>
+    </div>
+    <h1 class="Section_title" style="margin-top: 50px;">Мои жалобы</h1>
+
+  <?php if (count($complaints) > 0): ?>
+        <div class="complaints-container">
+            <?php foreach ($complaints as $complaint): ?>
+                <div class="complaint-card">
+                    <h2 class="complaint-title">Жалоба №<?php echo htmlspecialchars($complaint['complaint_id']); ?></h2>
+                    <div class="complaint-details">
+                        <p class="detail"><span class="label">Тема:</span> <?php echo htmlspecialchars($complaint['complaint_topic']); ?></p>
+                        <p class="detail"><span class="label">Тип:</span> <?php echo htmlspecialchars($complaint['complaint_type']); ?></p>
+                        <p class="detail"><span class="label">Место нарушения:</span> <?php echo htmlspecialchars($complaint['violation_location']); ?></p>
+                        <p class="detail"><span class="label">Дата нарушения:</span> <?php echo htmlspecialchars($complaint['violation_date']); ?></p>
+                        <p class="detail"><span class="label">Время нарушения:</span> <?php echo htmlspecialchars($complaint['violation_time']); ?></p>
+                        <?php if (!empty($complaint['car_number'])): ?>
+                            <p class="detail"><span class="label">Номер автомобиля:</span> <?php echo htmlspecialchars($complaint['car_number']); ?></p>
+                        <?php endif; ?>
+                        <p class="detail"><span class="label">Описание:</span> <?php echo htmlspecialchars($complaint['violation_description']); ?></p>
+                        <?php if (!empty($complaint['photo'])): ?>
+                            <p class="detail"><span class="label">Фото:</span> <a href="<?php echo htmlspecialchars($complaint['photo']); ?>" target="_blank" class="photo-link">Посмотреть фото</a></p>
+                        <?php endif; ?>
+                        <p class="detail"><span class="label">Статус:</span> <?php echo htmlspecialchars($complaint['status']); ?></p>
+                        <p class="created-at"><small>Подана: <?php echo htmlspecialchars($complaint['created_at']); ?></small></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?php else: ?>
+        <p>У вас пока нет поданных жалоб.</p>
+    <?php endif; ?>
+
+
+</body>
+
+ 
+<?php
+    require_once("footer.php")
+?>
